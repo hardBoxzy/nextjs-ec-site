@@ -9,6 +9,7 @@ import { cookies } from 'next/headers';
 import CartControls from '@/app/products/[id]/CartControls';
 import ReviewControls from '@/app/products/[id]/ReviewControls';
 import FavoriteControls from '@/app/products/[id]/FavoriteControls';
+import { getImageUrl } from '@/lib/imageUrl';
 // 商品データの型定義
 type Product = ProductData; // 基本型から変更なし
 
@@ -115,9 +116,7 @@ export default async function ProductDetailPage(props: ProductDetailPageProps) {
   }
 
   // 画像の指定がなければダミー画像を表示
-  const finalImageUrl = product.image_url
-    ? `/uploads/${product.image_url}`
-    : '/images/no-image.jpg';
+  const finalImageUrl = getImageUrl(product.image_url);
 
   return (
     <main className="container mx-auto px-4 py-8">

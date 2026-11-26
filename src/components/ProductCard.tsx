@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/hooks/useCart';
-
+import { getImageUrl } from '@/lib/imageUrl';
 // 商品カードコンポーネントに渡すデータ（props）の型定義
 export interface ProductCardProps {
   id: string; // 商品ID
@@ -43,9 +43,7 @@ export default function ProductCard({
   };
 
   // 画像の指定がなければダミー画像を表示
-  const finalImageUrl = imageUrl
-    ? `/uploads/${imageUrl}`
-    : '/images/no-image.jpg';
+  const finalImageUrl = getImageUrl(imageUrl);
 
   // レビューの星表示を決定
   const displayStars = (avgRating: number) => {

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { CartItem } from '@/hooks/useCart';
-
+import { getImageUrl } from '@/lib/imageUrl';
 interface CartItemCardProps {
   item: CartItem; // カートに入った個々の商品データ
   isEditable?: boolean; // カート情報の編集を可能にするか
@@ -27,7 +27,7 @@ export default function CartItemCard({
   return (
     <div className="flex items-center gap-12 border border-gray-200 rounded p-8">
       <Image
-        src={item.imageUrl ? `/uploads/${item.imageUrl}` : '/images/no-image.jpg'}
+        src={getImageUrl(item.imageUrl)}
         alt={item.title}
         width={120}
         height={120}
