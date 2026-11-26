@@ -91,6 +91,22 @@ export default function LoginPage() {
           </Link>
         </div>
       </form>
+      <div className="w-full space-y-6 p-8 bg-white shadow-lg rounded-xl mt-6">
+      <form onSubmit={handleSubmit} >
+        <input type="hidden" id="email" name="email" value="taro.samurai@example.com" required className={inputStyle}/>
+        <input type="hidden" id="password" name="password" value="password" required className={inputStyle}/>
+        <button type="submit" className="w-full mt-6 bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-sm font-semibold">
+          仮会員アカウントでログイン
+        </button>
+      </form>
+            <form onSubmit={handleSubmit} >
+        <input type="hidden" id="email" name="email" value="hanako.samurai@example.com" required className={inputStyle}/>
+        <input type="hidden" id="password" name="password" value="password" required className={inputStyle}/>
+        <button type="submit" className="w-full mt-6 bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-sm font-semibold">
+          仮管理者アカウントでログイン
+        </button>
+      </form>
+      </div>
     </main>
   );
 }
